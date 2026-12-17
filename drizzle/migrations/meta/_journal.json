@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797491286463,
+      "tag": "0000_create_kanban_tables",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797491518710,
+      "tag": "0001_add_chat_threads_and_profiles",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797491539163,
+      "tag": "0002_avatar_storage_policies",
+      "breakpoints": true
+    }
+  ]
+}

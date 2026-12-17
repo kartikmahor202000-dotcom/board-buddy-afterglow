@@ -10,33 +10,131 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as AuthenticatedBoardsRouteImport } from './routes/_authenticated/boards'
+import { Route as ApiChatRouteImport } from './routes/api/chat'
+import { Route as AuthenticatedBoardsIndexRouteImport } from './routes/_authenticated/boards.index'
+import { Route as AuthenticatedBoardsBoardIdRouteImport } from './routes/_authenticated/boards.$boardId'
+import { Route as AuthenticatedBoardsBoardIdIndexRouteImport } from './routes/_authenticated/boards.$boardId.index'
+import { Route as AuthenticatedBoardsBoardIdChatThreadIdRouteImport } from './routes/_authenticated/boards.$boardId.chat.$threadId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedBoardsRoute = AuthenticatedBoardsRouteImport.update({
+  id: '/boards',
+  path: '/boards',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const ApiChatRoute = ApiChatRouteImport.update({
+  id: '/api/chat',
+  path: '/api/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedBoardsIndexRoute =
+  AuthenticatedBoardsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedBoardsRoute,
+  } as any)
+const AuthenticatedBoardsBoardIdRoute =
+  AuthenticatedBoardsBoardIdRouteImport.update({
+    id: '/$boardId',
+    path: '/$boardId',
+    getParentRoute: () => AuthenticatedBoardsRoute,
+  } as any)
+const AuthenticatedBoardsBoardIdIndexRoute =
+  AuthenticatedBoardsBoardIdIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedBoardsBoardIdRoute,
+  } as any)
+const AuthenticatedBoardsBoardIdChatThreadIdRoute =
+  AuthenticatedBoardsBoardIdChatThreadIdRouteImport.update({
+    id: '/chat/$threadId',
+    path: '/chat/$threadId',
+    getParentRoute: () => AuthenticatedBoardsBoardIdRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/boards': typeof AuthenticatedBoardsRouteWithChildren
+  '/api/chat': typeof ApiChatRoute
+  '/boards/$boardId': typeof AuthenticatedBoardsBoardIdRouteWithChildren
+  '/boards/': typeof AuthenticatedBoardsIndexRoute
+  '/boards/$boardId/': typeof AuthenticatedBoardsBoardIdIndexRoute
+  '/boards/$boardId/chat/$threadId': typeof AuthenticatedBoardsBoardIdChatThreadIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/api/chat': typeof ApiChatRoute
+  '/boards': typeof AuthenticatedBoardsIndexRoute
+  '/boards/$boardId': typeof AuthenticatedBoardsBoardIdIndexRoute
+  '/boards/$boardId/chat/$threadId': typeof AuthenticatedBoardsBoardIdChatThreadIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/_authenticated/boards': typeof AuthenticatedBoardsRouteWithChildren
+  '/api/chat': typeof ApiChatRoute
+  '/_authenticated/boards/$boardId': typeof AuthenticatedBoardsBoardIdRouteWithChildren
+  '/_authenticated/boards/': typeof AuthenticatedBoardsIndexRoute
+  '/_authenticated/boards/$boardId/': typeof AuthenticatedBoardsBoardIdIndexRoute
+  '/_authenticated/boards/$boardId/chat/$threadId': typeof AuthenticatedBoardsBoardIdChatThreadIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/boards'
+    | '/api/chat'
+    | '/boards/$boardId'
+    | '/boards/'
+    | '/boards/$boardId/'
+    | '/boards/$boardId/chat/$threadId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/api/chat'
+    | '/boards'
+    | '/boards/$boardId'
+    | '/boards/$boardId/chat/$threadId'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/_authenticated/boards'
+    | '/api/chat'
+    | '/_authenticated/boards/$boardId'
+    | '/_authenticated/boards/'
+    | '/_authenticated/boards/$boardId/'
+    | '/_authenticated/boards/$boardId/chat/$threadId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ApiChatRoute: typeof ApiChatRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +146,111 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/boards': {
+      id: '/_authenticated/boards'
+      path: '/boards'
+      fullPath: '/boards'
+      preLoaderRoute: typeof AuthenticatedBoardsRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/api/chat': {
+      id: '/api/chat'
+      path: '/api/chat'
+      fullPath: '/api/chat'
+      preLoaderRoute: typeof ApiChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/boards/': {
+      id: '/_authenticated/boards/'
+      path: '/'
+      fullPath: '/boards/'
+      preLoaderRoute: typeof AuthenticatedBoardsIndexRouteImport
+      parentRoute: typeof AuthenticatedBoardsRoute
+    }
+    '/_authenticated/boards/$boardId': {
+      id: '/_authenticated/boards/$boardId'
+      path: '/$boardId'
+      fullPath: '/boards/$boardId'
+      preLoaderRoute: typeof AuthenticatedBoardsBoardIdRouteImport
+      parentRoute: typeof AuthenticatedBoardsRoute
+    }
+    '/_authenticated/boards/$boardId/': {
+      id: '/_authenticated/boards/$boardId/'
+      path: '/'
+      fullPath: '/boards/$boardId/'
+      preLoaderRoute: typeof AuthenticatedBoardsBoardIdIndexRouteImport
+      parentRoute: typeof AuthenticatedBoardsBoardIdRoute
+    }
+    '/_authenticated/boards/$boardId/chat/$threadId': {
+      id: '/_authenticated/boards/$boardId/chat/$threadId'
+      path: '/chat/$threadId'
+      fullPath: '/boards/$boardId/chat/$threadId'
+      preLoaderRoute: typeof AuthenticatedBoardsBoardIdChatThreadIdRouteImport
+      parentRoute: typeof AuthenticatedBoardsBoardIdRoute
+    }
   }
 }
 
+interface AuthenticatedBoardsBoardIdRouteChildren {
+  AuthenticatedBoardsBoardIdIndexRoute: typeof AuthenticatedBoardsBoardIdIndexRoute
+  AuthenticatedBoardsBoardIdChatThreadIdRoute: typeof AuthenticatedBoardsBoardIdChatThreadIdRoute
+}
+
+const AuthenticatedBoardsBoardIdRouteChildren: AuthenticatedBoardsBoardIdRouteChildren =
+  {
+    AuthenticatedBoardsBoardIdIndexRoute: AuthenticatedBoardsBoardIdIndexRoute,
+    AuthenticatedBoardsBoardIdChatThreadIdRoute:
+      AuthenticatedBoardsBoardIdChatThreadIdRoute,
+  }
+
+const AuthenticatedBoardsBoardIdRouteWithChildren =
+  AuthenticatedBoardsBoardIdRoute._addFileChildren(
+    AuthenticatedBoardsBoardIdRouteChildren,
+  )
+
+interface AuthenticatedBoardsRouteChildren {
+  AuthenticatedBoardsBoardIdRoute: typeof AuthenticatedBoardsBoardIdRouteWithChildren
+  AuthenticatedBoardsIndexRoute: typeof AuthenticatedBoardsIndexRoute
+}
+
+const AuthenticatedBoardsRouteChildren: AuthenticatedBoardsRouteChildren = {
+  AuthenticatedBoardsBoardIdRoute: AuthenticatedBoardsBoardIdRouteWithChildren,
+  AuthenticatedBoardsIndexRoute: AuthenticatedBoardsIndexRoute,
+}
+
+const AuthenticatedBoardsRouteWithChildren =
+  AuthenticatedBoardsRoute._addFileChildren(AuthenticatedBoardsRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedBoardsRoute: typeof AuthenticatedBoardsRouteWithChildren
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedBoardsRoute: AuthenticatedBoardsRouteWithChildren,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ApiChatRoute: ApiChatRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
